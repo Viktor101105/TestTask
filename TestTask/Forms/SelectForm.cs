@@ -131,11 +131,17 @@ namespace TestTask
             if (dataGridView1.Columns[e.ColumnIndex].Name == "ФИО")
             {
                 var row = dataGridView1.Rows[e.RowIndex];
-                var dateUneploy = row.Cells["Дата увольнения"].Value; 
+                var dateUneploy = row.Cells["Дата увольнения"].Value;
 
-                if (dateUneploy != DBNull.Value && dateUneploy != null)
+                if (checkBox1.Checked && dateUneploy != DBNull.Value && dateUneploy != null)
                 {
                     e.CellStyle.ForeColor = Color.Red;
+                    e.CellStyle.SelectionForeColor = Color.Red;
+                }
+                else
+                {
+                    e.CellStyle.ForeColor = Color.Black;
+                    e.CellStyle.SelectionForeColor = Color.Black;
                 }
             }
         }
@@ -151,6 +157,11 @@ namespace TestTask
             _db.LoadCombo(comboStatus, "GetStatuses", "Name", "Id");
             _db.LoadCombo(comboDep, "GetDeps", "Name", "Id");
             _db.LoadCombo(comboPost, "GetPosts", "Name", "Id");
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            dataGridView1.Refresh();
         }
     }
 }
